@@ -12,16 +12,17 @@ import { useState } from 'react'
  * This is the sweet spot. For state that lives and dies inside ONE component,
  * useState is perfect and you should never reach past it.
  *
- * The pain arrives at the very bottom: a SECOND component needs the theme.
+ * The pain arrives at the bottom: a SECOND component needs the theme.
  */
-export default function Stage1() {
+export default function App() {
   const [count, setCount] = useState(0)
   const [theme, setTheme] = useState('light')
 
   return (
-    <div>
-      <h2>Stage 1 — Local state (useState)</h2>
-      <p>
+    <div className="page">
+      <span className="stage-badge">Stage 1 · useState</span>
+      <h1>Local state (useState)</h1>
+      <p className="lede">
         Same app, in React. No DOM juggling — every part of the screen reads{' '}
         <code>theme</code>/<code>count</code> directly, so nothing can go stale.
       </p>
@@ -64,7 +65,7 @@ export default function Stage1() {
       <p className="pain">
         <strong>The pain that ends this stage:</strong> the theme is trapped inside
         this one component. The moment a <em>sibling</em> component (say a page
-        header somewhere else) needs to read or change the same theme, local{' '}
+        header elsewhere) needs to read or change the same theme, local{' '}
         <code>useState</code> has no way to share it. → Stage 2: lift the state up.
       </p>
 
@@ -75,8 +76,7 @@ export default function Stage1() {
 
 /**
  * A second component that WISHES it knew the current theme, to foreshadow Stage 2.
- * It can't reach the `theme` state above — that's the whole point. It's stuck
- * guessing.
+ * It can't reach the `theme` state above — that's the whole point.
  */
 function SiblingThatWantsTheTheme() {
   return (

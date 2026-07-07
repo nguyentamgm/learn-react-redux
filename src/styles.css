@@ -19,69 +19,36 @@ body {
   color: var(--fg);
 }
 
-.app {
-  display: grid;
-  grid-template-columns: 260px 1fr;
-  min-height: 100vh;
+.page {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 4rem;
 }
 
-.sidebar {
-  border-right: 1px solid var(--border);
-  padding: 1.25rem 1rem;
-  background: var(--panel);
-}
-
-.sidebar h1 {
-  font-size: 1rem;
-  margin: 0 0 0.25rem;
-}
-
-.sidebar .tagline {
-  font-size: 0.78rem;
-  color: var(--muted);
-  margin: 0 0 1.25rem;
-}
-
-.stage-nav {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-}
-
-.stage-nav button {
-  text-align: left;
-  border: 1px solid transparent;
-  background: none;
-  padding: 0.5rem 0.6rem;
-  border-radius: 8px;
-  cursor: pointer;
-  font-size: 0.85rem;
-  color: var(--fg);
-}
-
-.stage-nav button:hover {
+.stage-badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--accent);
   background: #eef2ff;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  margin-bottom: 0.75rem;
 }
 
-.stage-nav button.active {
-  background: #eef2ff;
-  border-color: var(--accent);
-  font-weight: 600;
+h1 {
+  font-size: 1.6rem;
+  margin: 0 0 0.5rem;
 }
 
-.stage-nav .num {
-  color: var(--muted);
-  font-variant-numeric: tabular-nums;
-  margin-right: 0.4rem;
-}
-
-.content {
-  padding: 2rem 2.5rem;
-  max-width: 760px;
-}
-
-.content h2 {
+h2 {
   margin-top: 0;
+}
+
+.lede {
+  color: var(--muted);
 }
 
 .demo {
@@ -169,4 +136,42 @@ code {
   background: #ffffff;
   color: #1a1a1a;
   border: 1px solid var(--border);
+}
+
+/* --- landing page (main branch only) --- */
+.stage-list {
+  list-style: none;
+  padding: 0;
+  margin: 1.5rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.stage-list li {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.85rem 1rem;
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+}
+
+.stage-list .num {
+  font-weight: 700;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.stage-list .cmd {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.callout {
+  border: 1px solid var(--border);
+  background: var(--panel);
+  border-radius: 10px;
+  padding: 1rem 1.25rem;
 }

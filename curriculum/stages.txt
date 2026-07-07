@@ -1,0 +1,5 @@
+# Ordered list of stages. Format:  <id> | <title>
+# The generator (scripts/build-checkpoints.sh) reads this top-to-bottom.
+# Each stage's start = the previous stage's solution + this stage's start overlay.
+0 | State without a framework
+1 | Local state (useState)

@@ -7,7 +7,9 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "stage": "bash scripts/stage.sh",
+    "build:checkpoints": "bash scripts/build-checkpoints.sh"
   },
   "dependencies": {
     "react": "^18.3.1",

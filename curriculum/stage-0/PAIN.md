@@ -1,6 +1,6 @@
 # Stage 0 — Pain (fill this in yourself)
 
-Before reading Stage 1, write in your own words:
+Before moving to Stage 1, write in your own words:
 
 1. **What exactly hurt?** (One sentence. Name the smell.)
    - _e.g. "When a value changed, I had to manually find and update every DOM node

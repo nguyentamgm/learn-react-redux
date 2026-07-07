@@ -1,0 +1,45 @@
+name: checkpoints
+
+# Keeps every generated stage checkpoint honest: regenerate the tags from
+# curriculum/ and build each one. Fails if any stage no longer compiles, or if
+# the committed tags drift from what curriculum/ would produce.
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-each-stage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # need full history so we can create/inspect tags
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Regenerate checkpoints from curriculum/
+        run: |
+          git config user.email "ci@example.com"
+          git config user.name "ci"
+          npm run build:checkpoints
+
+      - name: Build the landing page (main)
+        run: |
+          npm install
+          npm run build
+
+      - name: Build every checkpoint standalone
+        run: |
+          set -euo pipefail
+          for tag in $(git tag | grep -E '^stage-[0-9]+-(start|solution)$'); do
+            echo "::group::$tag"
+            work="../ck-$tag"
+            git worktree add --detach "$work" "$tag"
+            ( cd "$work" && npm install && npm run build )
+            git worktree remove --force "$work"
+            echo "::endgroup::"
+          done

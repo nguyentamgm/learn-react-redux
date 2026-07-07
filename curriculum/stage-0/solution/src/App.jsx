@@ -8,12 +8,12 @@ import { useEffect, useRef } from 'react'
  * truth visible: "state" is just data that changes, and something has to keep the
  * screen in sync with it. Here, that something is you.
  *
- * Notice the bug we left in on purpose (see PAIN below): the counter label and
- * the theme box are updated in different places, and it is entirely up to us to
- * remember to touch every part of the DOM that depends on a piece of state. Miss
- * one, and the data changes but the screen doesn't.
+ * Notice the bug we left in on purpose (see PAIN): the theme label is painted
+ * once and then never kept in sync. It is entirely up to us to remember to update
+ * EVERY part of the DOM that depends on a piece of state. Miss one, and the data
+ * changes but the screen doesn't.
  */
-export default function Stage0() {
+export default function App() {
   const rootRef = useRef(null)
 
   useEffect(() => {
@@ -23,7 +23,7 @@ export default function Stage0() {
     let count = 0
     let theme = 'light'
 
-    // --- grab the DOM nodes we must keep in sync ---
+    // --- the DOM nodes we must keep in sync ---
     const countLabel = root.querySelector('[data-count]')
     const preview = root.querySelector('[data-preview]')
     const themeLabel = root.querySelector('[data-theme-label]')
@@ -35,13 +35,13 @@ export default function Stage0() {
 
     function renderTheme() {
       preview.className = 'themed-preview ' + theme
-      // Bug on purpose: we forgot to update themeLabel here. The data (theme)
-      // changes, but this part of the screen goes stale. This is the entire
-      // pain of Stage 0 in one line.
+      // BUG ON PURPOSE: we forgot to update themeLabel here. The data (theme)
+      // changes, but this part of the screen goes stale. This one missing line
+      // IS the entire pain of Stage 0.
       // themeLabel.textContent = theme
     }
 
-    // --- wire up events; each handler must remember to re-render ---
+    // --- events; each handler must remember to re-render ---
     const onInc = () => {
       count += 1
       renderCount()
@@ -62,7 +62,7 @@ export default function Stage0() {
     // initial paint
     renderCount()
     renderTheme()
-    themeLabel.textContent = theme // done once, and now never kept in sync
+    themeLabel.textContent = theme // painted once, then never kept in sync
 
     return () => {
       root.querySelector('[data-inc]').removeEventListener('click', onInc)
@@ -72,9 +72,10 @@ export default function Stage0() {
   }, [])
 
   return (
-    <div ref={rootRef}>
-      <h2>Stage 0 — State without a framework</h2>
-      <p>
+    <div className="page" ref={rootRef}>
+      <span className="stage-badge">Stage 0 · no framework</span>
+      <h1>State without a framework</h1>
+      <p className="lede">
         No <code>useState</code>. State is plain variables; we sync the DOM by
         hand. Play with it, then read the pain below.
       </p>
@@ -99,15 +100,19 @@ export default function Stage0() {
             current theme: <strong data-theme-label>light</strong>
           </span>
         </div>
-        <div className="themed-preview light" data-preview style={{ marginTop: '1rem' }}>
+        <div
+          className="themed-preview light"
+          data-preview
+          style={{ marginTop: '1rem' }}
+        >
           This box follows the theme.
         </div>
       </div>
 
       <p className="pain">
-        <strong>The pain:</strong> Toggle the theme a few times and watch the
-        words <em>“current theme”</em>. The box changes, but the label stays
-        <code>light</code> forever — because we forgot one <code>renderTheme</code>
+        <strong>The pain:</strong> Toggle the theme a few times and watch the words
+        <em> “current theme.”</em> The box changes, but the label stays{' '}
+        <code>light</code> forever — because we forgot one <code>renderTheme</code>{' '}
         line. The bug is always <em>“the data changed but the screen didn’t.”</em>{' '}
         Keeping the DOM in sync with data by hand does not scale.
       </p>

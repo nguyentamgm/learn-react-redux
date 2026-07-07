@@ -1,6 +1,6 @@
 # Stage 1 — Pain (fill this in yourself)
 
-Before reading Stage 2, write in your own words:
+Before moving to Stage 2, write in your own words:
 
 1. **What exactly hurt?** (One sentence.)
    - _e.g. "Two separate components need the same value, but useState locks it

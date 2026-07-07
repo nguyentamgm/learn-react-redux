@@ -26,6 +26,37 @@ Every step in this path follows the same rhythm:
 By the time you write your first `dispatch`, you will already be able to explain,
 from your own scars, why the store, the reducer, and the action exist.
 
+## How this repo works (start here)
+
+Each stage is a **frozen git tag** you check out and build on. You never learn by
+reading finished code — you start from a working app, grow it until it hurts, then
+compare your answer to the reference.
+
+```bash
+git clone <repo> && cd learn-react-redux
+git fetch --tags
+./scripts/stage.sh 0          # branches my-stage-0 off the stage-0-start tag
+npm install && npm run dev
+
+# ...read PROBLEM.md, build it, grow it until it hurts, fill in PAIN.md...
+
+git diff my-stage-0 stage-0-solution   # self-check against the reference
+./scripts/stage.sh 1                    # advance when you're ready
+```
+
+- `main` is the **authoring source** (curriculum + generator), not an exercise —
+  running it shows a "pick a stage" landing page.
+- `stage-N-start` / `stage-N-solution` are **generated, immutable tags**. The diff
+  between them *is* the lesson.
+- `my-stage-N` is **your** branch. Your mess never touches the curriculum.
+
+Because a `-start` tree contains only the stages up to that point, **you can't
+peek ahead** — the whole point is to feel each pain before you're shown the tool.
+
+> **Trainers / authors:** see [`docs/TRAINER.md`](docs/TRAINER.md) for running a
+> workshop and [`docs/AUTHORING.md`](docs/AUTHORING.md) for adding stages.
+> First-time setup: `npm run build:checkpoints && git push --tags`.
+
 ## What you should ask at every single step
 
 Pin these to the wall. The goal is not to finish the steps; it's to be able to
